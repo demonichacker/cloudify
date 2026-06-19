@@ -27,10 +27,11 @@ import {
   Upload,
   Eye,
   Shield,
-  GraduationCap,
+  Store,
   Users,
   FileText,
-  Activity
+  Activity,
+  ShoppingBag
 } from 'lucide-react'
 
 export default function AdminPanel() {
@@ -54,7 +55,7 @@ export default function AdminPanel() {
   const [uploadedFile, setUploadedFile] = useState<{name: string, dataUrl: string} | null>(null)
 
   useEffect(() => {
-    const savedAuth = sessionStorage.getItem('goschoolvault_admin_auth')
+    const savedAuth = sessionStorage.getItem('gostore_admin_auth')
     if (savedAuth === 'true') {
       setIsLoggedIn(true)
       refreshData()
@@ -63,9 +64,9 @@ export default function AdminPanel() {
 
   const handleSignIn = (e: React.FormEvent) => {
     e.preventDefault()
-    if (email === 'admin@goschoolvault.edu' && password === 'admin123') {
+    if (email === 'admin@gostore.com' && password === 'admin123') {
       setIsLoggedIn(true)
-      sessionStorage.setItem('goschoolvault_admin_auth', 'true')
+      sessionStorage.setItem('gostore_admin_auth', 'true')
       logActivity('Admin Login', 'Admin console accessed')
       refreshData()
       showNotification('Welcome, Admin!')
@@ -76,7 +77,7 @@ export default function AdminPanel() {
 
   const handleSignOut = () => {
     setIsLoggedIn(false)
-    sessionStorage.removeItem('goschoolvault_admin_auth')
+    sessionStorage.removeItem('gostore_admin_auth')
   }
 
   const refreshData = () => {
@@ -200,22 +201,22 @@ export default function AdminPanel() {
 
   if (!isLoggedIn) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-background">
-        <div className="w-full max-w-md bg-card border border-border rounded-2xl p-8 shadow-lg">
+      <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#0a0a0a]">
+        <div className="w-full max-w-md bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
           <div className="text-center space-y-4 mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl">
-              <Shield className="h-8 w-8 text-primary" />
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl">
+              <Store className="h-8 w-8 text-white" />
             </div>
-            <h1 className="text-2xl font-bold text-foreground">
-              Admin Portal
+            <h1 className="text-2xl font-bold text-white">
+              Go Store
             </h1>
-            <p className="text-sm text-muted-foreground">
-              GoSchoolVault Management Console
+            <p className="text-sm text-gray-400">
+              Admin Console
             </p>
           </div>
 
-          <div className="bg-muted/50 border border-border rounded-xl p-4 text-sm text-muted-foreground mb-8 space-y-2">
-            <p>admin@goschoolvault.edu</p>
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-4 text-sm text-gray-400 mb-8 space-y-2">
+            <p>admin@gostore.com</p>
             <p>admin123</p>
           </div>
 
@@ -225,26 +226,26 @@ export default function AdminPanel() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email"
-              className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+              className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
             />
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+              className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
             />
             <button
               type="submit"
-              className="w-full py-3 font-medium text-sm bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-colors"
+              className="w-full py-3 font-medium text-sm bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-2xl hover:from-orange-600 hover:to-red-700 transition-all"
             >
               Sign In
             </button>
           </form>
 
           <div className="text-center mt-6">
-            <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              ← Back to Library
+            <Link href="/" className="text-sm text-gray-400 hover:text-white transition-colors">
+              ← Back to Store
             </Link>
           </div>
         </div>
@@ -253,19 +254,19 @@ export default function AdminPanel() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-40 bg-card/80 backdrop-blur-md border-b border-border">
+    <div className="min-h-screen bg-[#0a0a0a]">
+      <header className="sticky top-0 z-40 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3">
-              <div className="p-2 bg-primary rounded-xl">
-                <Shield className="h-6 w-6 text-primary-foreground" />
+              <div className="p-2 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl">
+                <Store className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-foreground">
-                  GoSchoolVault
+                <h1 className="text-xl font-bold text-white">
+                  Go Store
                 </h1>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-gray-400">
                   Admin Console
                 </p>
               </div>
@@ -274,19 +275,19 @@ export default function AdminPanel() {
             <div className="flex items-center gap-3">
               <Link 
                 href="/"
-                className="px-4 py-2 text-sm font-medium bg-muted hover:bg-muted/80 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-white/10 hover:bg-white/20 rounded-xl transition-colors"
               >
-                Library
+                Store
               </Link>
               <button 
                 onClick={toggleTheme}
-                className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition-colors"
               >
-                {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+                {theme === 'light' ? <Moon className="h-5 w-5 text-white" /> : <Sun className="h-5 w-5 text-white" />}
               </button>
               <button 
                 onClick={handleSignOut}
-                className="px-4 py-2 text-sm font-medium bg-destructive text-destructive-foreground rounded-lg hover:bg-destructive/90 transition-colors"
+                className="px-4 py-2 text-sm font-medium bg-red-500 text-white rounded-xl hover:bg-red-600 transition-colors"
               >
                 Logout
               </button>
@@ -296,8 +297,8 @@ export default function AdminPanel() {
       </header>
 
       {notification && (
-        <div className={`fixed top-4 right-4 z-50 px-6 py-4 rounded-xl font-medium text-sm shadow-lg ${
-          notification.type === 'success' ? 'bg-primary text-primary-foreground' : 'bg-destructive text-destructive-foreground'
+        <div className={`fixed top-4 right-4 z-50 px-6 py-4 rounded-2xl font-medium text-sm shadow-lg ${
+          notification.type === 'success' ? 'bg-gradient-to-r from-orange-500 to-red-600 text-white' : 'bg-red-500 text-white'
         }`}>
           {notification.message}
         </div>
@@ -305,47 +306,47 @@ export default function AdminPanel() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-card border border-border rounded-xl p-6">
-            <FileText className="h-5 w-5 text-primary mb-3" />
-            <div className="text-2xl font-bold text-foreground">{materials.length}</div>
-            <div className="text-sm text-muted-foreground">Materials</div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <FileText className="h-5 w-5 text-orange-500 mb-3" />
+            <div className="text-2xl font-bold text-white">{materials.length}</div>
+            <div className="text-sm text-gray-400">Materials</div>
           </div>
-          <div className="bg-card border border-border rounded-xl p-6">
-            <GraduationCap className="h-5 w-5 text-primary mb-3" />
-            <div className="text-2xl font-bold text-foreground">{courses.length}</div>
-            <div className="text-sm text-muted-foreground">Courses</div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <ShoppingBag className="h-5 w-5 text-orange-500 mb-3" />
+            <div className="text-2xl font-bold text-white">{courses.length}</div>
+            <div className="text-sm text-gray-400">Courses</div>
           </div>
-          <div className="bg-card border border-border rounded-xl p-6">
-            <Users className="h-5 w-5 text-primary mb-3" />
-            <div className="text-2xl font-bold text-foreground">{lecturers.length}</div>
-            <div className="text-sm text-muted-foreground">Lecturers</div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <Users className="h-5 w-5 text-orange-500 mb-3" />
+            <div className="text-2xl font-bold text-white">{lecturers.length}</div>
+            <div className="text-sm text-gray-400">Lecturers</div>
           </div>
-          <div className="bg-card border border-border rounded-xl p-6">
-            <Activity className="h-5 w-5 text-primary mb-3" />
-            <div className="text-2xl font-bold text-foreground">{logs.length}</div>
-            <div className="text-sm text-muted-foreground">Activity Logs</div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <Activity className="h-5 w-5 text-orange-500 mb-3" />
+            <div className="text-2xl font-bold text-white">{logs.length}</div>
+            <div className="text-sm text-gray-400">Activity Logs</div>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Materials Section */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-lg font-semibold mb-6 text-foreground">
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <h2 className="text-lg font-semibold mb-6 text-white">
               Materials
             </h2>
 
-            <form onSubmit={handleAddMaterial} className="space-y-4 mb-8 pb-8 border-b border-border">
+            <form onSubmit={handleAddMaterial} className="space-y-4 mb-8 pb-8 border-b border-white/10">
               <input
                 type="text"
                 value={newMaterial.title}
                 onChange={(e) => setNewMaterial({...newMaterial, title: e.target.value})}
                 placeholder="Material title"
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />
               <select
                 value={newMaterial.courseId}
                 onChange={(e) => setNewMaterial({...newMaterial, courseId: e.target.value})}
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               >
                 <option value="">Select course</option>
                 {courses.map(c => (
@@ -357,10 +358,10 @@ export default function AdminPanel() {
                 value={newMaterial.description}
                 onChange={(e) => setNewMaterial({...newMaterial, description: e.target.value})}
                 placeholder="Description"
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />
               
-              <label className="block w-full px-4 py-3 border-2 border-dashed border-border rounded-xl cursor-pointer text-center hover:border-primary transition-colors">
+              <label className="block w-full px-4 py-3 border-2 border-dashed border-white/10 rounded-2xl cursor-pointer text-center hover:border-orange-500 transition-colors">
                 {uploadedFile ? uploadedFile.name : '+ Upload PDF'}
                 <input
                   type="file"
@@ -372,7 +373,7 @@ export default function AdminPanel() {
 
               <button
                 type="submit"
-                className="w-full py-3 font-medium text-sm bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-colors"
+                className="w-full py-3 font-medium text-sm bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-2xl hover:from-orange-600 hover:to-red-700 transition-all"
               >
                 Add Material
               </button>
@@ -380,16 +381,16 @@ export default function AdminPanel() {
 
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {materials.map(m => (
-                <div key={m.id} className="flex items-center justify-between bg-background p-3 border border-border rounded-lg">
+                <div key={m.id} className="flex items-center justify-between bg-white/5 p-3 border border-white/10 rounded-xl">
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-sm text-foreground truncate">{m.title}</p>
-                    <p className="text-xs text-muted-foreground">{m.fileName}</p>
+                    <p className="font-medium text-sm text-white truncate">{m.title}</p>
+                    <p className="text-xs text-gray-400">{m.fileName}</p>
                   </div>
                   <button
                     onClick={() => handleDeleteMaterial(m.id)}
-                    className="ml-2 p-2 hover:bg-destructive/10 transition-colors rounded-lg"
+                    className="ml-2 p-2 hover:bg-red-500/10 transition-colors rounded-lg"
                   >
-                    <Trash2 className="h-4 w-4 text-destructive" />
+                    <Trash2 className="h-4 w-4 text-red-500" />
                   </button>
                 </div>
               ))}
@@ -397,29 +398,29 @@ export default function AdminPanel() {
           </div>
 
           {/* Courses Section */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-lg font-semibold mb-6 text-foreground">
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <h2 className="text-lg font-semibold mb-6 text-white">
               Courses
             </h2>
 
-            <form onSubmit={handleAddCourse} className="space-y-4 mb-8 pb-8 border-b border-border">
+            <form onSubmit={handleAddCourse} className="space-y-4 mb-8 pb-8 border-b border-white/10">
               <input
                 type="text"
                 value={newCourse.code}
                 onChange={(e) => setNewCourse({...newCourse, code: e.target.value})}
                 placeholder="Course code"
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />
               <input
                 type="text"
                 value={newCourse.name}
                 onChange={(e) => setNewCourse({...newCourse, name: e.target.value})}
                 placeholder="Course name"
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />
               <button
                 type="submit"
-                className="w-full py-3 font-medium text-sm bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-colors"
+                className="w-full py-3 font-medium text-sm bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-2xl hover:from-orange-600 hover:to-red-700 transition-all"
               >
                 Add Course
               </button>
@@ -427,16 +428,16 @@ export default function AdminPanel() {
 
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {courses.map(c => (
-                <div key={c.id} className="flex items-center justify-between bg-background p-3 border border-border rounded-lg">
+                <div key={c.id} className="flex items-center justify-between bg-white/5 p-3 border border-white/10 rounded-xl">
                   <div>
-                    <p className="font-medium text-sm text-foreground">{c.code}</p>
-                    <p className="text-xs text-muted-foreground">{c.name}</p>
+                    <p className="font-medium text-sm text-white">{c.code}</p>
+                    <p className="text-xs text-gray-400">{c.name}</p>
                   </div>
                   <button
                     onClick={() => handleDeleteCourse(c.id)}
-                    className="p-2 hover:bg-destructive/10 transition-colors rounded-lg"
+                    className="p-2 hover:bg-red-500/10 transition-colors rounded-lg"
                   >
-                    <Trash2 className="h-4 w-4 text-destructive" />
+                    <Trash2 className="h-4 w-4 text-red-500" />
                   </button>
                 </div>
               ))}
@@ -444,29 +445,29 @@ export default function AdminPanel() {
           </div>
 
           {/* Lecturers Section */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-lg font-semibold mb-6 text-foreground">
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <h2 className="text-lg font-semibold mb-6 text-white">
               Lecturers
             </h2>
 
-            <form onSubmit={handleAddLecturer} className="space-y-4 mb-8 pb-8 border-b border-border">
+            <form onSubmit={handleAddLecturer} className="space-y-4 mb-8 pb-8 border-b border-white/10">
               <input
                 type="text"
                 value={newLecturer.name}
                 onChange={(e) => setNewLecturer({...newLecturer, name: e.target.value})}
                 placeholder="Name"
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />
               <input
                 type="email"
                 value={newLecturer.email}
                 onChange={(e) => setNewLecturer({...newLecturer, email: e.target.value})}
                 placeholder="Email"
-                className="w-full px-4 py-3 border border-border rounded-xl bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                className="w-full px-4 py-3 border border-white/10 rounded-2xl bg-white/5 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all"
               />
               <button
                 type="submit"
-                className="w-full py-3 font-medium text-sm bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 transition-colors"
+                className="w-full py-3 font-medium text-sm bg-gradient-to-r from-orange-500 to-red-600 text-white rounded-2xl hover:from-orange-600 hover:to-red-700 transition-all"
               >
                 Add Lecturer
               </button>
@@ -474,16 +475,16 @@ export default function AdminPanel() {
 
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {lecturers.map(l => (
-                <div key={l.id} className="flex items-center justify-between bg-background p-3 border border-border rounded-lg">
+                <div key={l.id} className="flex items-center justify-between bg-white/5 p-3 border border-white/10 rounded-xl">
                   <div>
-                    <p className="font-medium text-sm text-foreground">{l.name}</p>
-                    <p className="text-xs text-muted-foreground">{l.email}</p>
+                    <p className="font-medium text-sm text-white">{l.name}</p>
+                    <p className="text-xs text-gray-400">{l.email}</p>
                   </div>
                   <button
                     onClick={() => handleDeleteLecturer(l.id)}
-                    className="p-2 hover:bg-destructive/10 transition-colors rounded-lg"
+                    className="p-2 hover:bg-red-500/10 transition-colors rounded-lg"
                   >
-                    <Trash2 className="h-4 w-4 text-destructive" />
+                    <Trash2 className="h-4 w-4 text-red-500" />
                   </button>
                 </div>
               ))}
@@ -491,17 +492,17 @@ export default function AdminPanel() {
           </div>
 
           {/* Activity Logs */}
-          <div className="bg-card border border-border rounded-xl p-6">
-            <h2 className="text-lg font-semibold mb-6 text-foreground">
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-sm">
+            <h2 className="text-lg font-semibold mb-6 text-white">
               Activity Logs
             </h2>
 
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {logs.map(log => (
-                <div key={log.id} className="bg-background p-3 border border-border rounded-lg">
-                  <p className="font-medium text-sm text-foreground">{log.action}</p>
-                  <p className="text-xs text-muted-foreground">{log.details}</p>
-                  <p className="text-xs text-muted-foreground mt-1">{log.timestamp}</p>
+                <div key={log.id} className="bg-white/5 p-3 border border-white/10 rounded-xl">
+                  <p className="font-medium text-sm text-white">{log.action}</p>
+                  <p className="text-xs text-gray-400">{log.details}</p>
+                  <p className="text-xs text-gray-400 mt-1">{log.timestamp}</p>
                 </div>
               ))}
             </div>
@@ -509,10 +510,10 @@ export default function AdminPanel() {
         </div>
       </main>
 
-      <footer className="border-t border-border mt-20">
+      <footer className="border-t border-white/10 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center">
-          <p className="text-sm text-muted-foreground">
-            GoSchoolVault Admin • © 2026 • All rights reserved
+          <p className="text-sm text-gray-400">
+            Go Store Admin • © 2026 • All rights reserved
           </p>
         </div>
       </footer>

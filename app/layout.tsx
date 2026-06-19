@@ -11,8 +11,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'GoSchoolVault - Secure Learning Repository',
-  description: 'Secure learning platform with organized materials, notes, and educational resources.',
+  title: 'Go Store - Digital Learning Marketplace',
+  description: 'Digital learning marketplace with organized materials, notes, and educational resources.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
+    { media: '(prefers-color-scheme: light)', color: '#0a0a0a' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
   ],
 }
 
@@ -48,4 +48,3 @@ export default function RootLayout({
     </html>
   )
 }
-
