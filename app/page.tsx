@@ -20,12 +20,14 @@ import PDFPreviewer from '@/components/pdf-previewer'
 import { 
   Search, 
   Download, 
-  Eye,
+  Eye, 
   Sun, 
   Moon, 
-  FileText,
-  Zap,
-  BookMarked
+  FileText, 
+  Zap, 
+  BookMarked,
+  GraduationCap,
+  Shield
 } from 'lucide-react'
 
 export default function Home() {
@@ -54,45 +56,44 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen" style={{background: 'linear-gradient(135deg, var(--background) 0%, oklch(0.92 0.04 60) 100%)'}}>
-      {/* Retro Header */}
-      <header className="sticky top-0 z-40 border-b-4 border-primary" style={{background: 'var(--primary)'}}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+    <div className="min-h-screen bg-background">
+      {/* Modern Header */}
+      <header className="sticky top-0 z-40 bg-card/80 backdrop-blur-md border-b border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="text-4xl font-black" style={{color: 'var(--primary-foreground)'}}>
-                ◆
+            <Link href="/" className="flex items-center gap-3">
+              <div className="p-2 bg-primary rounded-xl">
+                <Shield className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="text-3xl font-black tracking-wider" style={{color: 'var(--primary-foreground)'}}>
-                  ECHOLEARN
+                <h1 className="text-xl font-bold text-foreground">
+                  GoSchoolVault
                 </h1>
-                <p className="text-xs font-bold tracking-widest opacity-80" style={{color: 'var(--primary-foreground)'}}>
-                  LEARNING HUB
+                <p className="text-xs text-muted-foreground">
+                  Secure Learning Repository
                 </p>
               </div>
-            </div>
+            </Link>
             
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
+              <nav className="hidden md:flex items-center gap-6 mr-4">
+                <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                  Home
+                </Link>
+                <Link href="/courses" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+                  Courses
+                </Link>
+              </nav>
               <Link 
                 href="/admin"
-                className="px-5 py-2 font-bold text-sm border-2 border-current hover:shadow-lg transition-all transform hover:scale-105"
-                style={{
-                  background: 'var(--primary-foreground)',
-                  color: 'var(--primary)',
-                  borderColor: 'var(--primary-foreground)'
-                }}
+                className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
               >
-                ADMIN
+                Admin
               </Link>
               <button 
                 onClick={toggleTheme}
-                className="p-2 font-bold border-2 border-current hover:shadow-lg transition-all"
-                style={{
-                  background: 'var(--primary-foreground)',
-                  color: 'var(--primary)',
-                  borderColor: 'var(--primary-foreground)'
-                }}
+                className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                aria-label="Toggle theme"
               >
                 {theme === 'light' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
               </button>
@@ -103,129 +104,140 @@ export default function Home() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
         {/* Hero Section */}
-        <div className="mb-16 text-center">
-          <div className="inline-block border-4 border-primary px-8 py-6 mb-8 transform -rotate-1 hover:rotate-0 transition-transform">
-            <h2 className="text-5xl font-black tracking-wider mb-2" style={{color: '#000000'}}>
-              EXPLORE
-            </h2>
-            <p className="text-xl font-bold" style={{color: '#000000'}}>
-              Your Complete Learning Library
-            </p>
+        <div className="mb-12 text-center">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-2xl mb-6">
+            <GraduationCap className="h-8 w-8 text-primary" />
           </div>
-          <div className="text-6xl font-black opacity-20 tracking-wider">★ ✦ ◆ ★ ✦ ◆</div>
+          <h2 className="text-4xl font-bold tracking-tight mb-3 text-foreground">
+            Welcome to GoSchoolVault
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Your secure, organized repository for all academic materials. Access course notes, past questions, and study resources anytime.
+          </p>
         </div>
 
-        {/* Search Bar - Retro Style */}
-        <div className="mb-12">
-          <div className="relative transform -rotate-1 hover:rotate-0 transition-transform">
+        {/* Search Bar */}
+        <div className="mb-10">
+          <div className="relative max-w-2xl mx-auto">
             <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-              <Search className="h-6 w-6" style={{color: 'var(--primary)'}} strokeWidth={3} />
+              <Search className="h-5 w-5 text-muted-foreground" />
             </div>
             <input
               type="text"
-              placeholder="SEARCH MATERIALS..."
+              placeholder="Search courses, materials, and resources..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-14 pr-4 py-4 border-4 border-primary font-bold text-lg tracking-wider focus:outline-none focus:shadow-lg transition-all"
-              style={{
-                background: 'var(--card)',
-                color: '#000000',
-                borderColor: 'var(--primary)'
-              }}
+              className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             />
           </div>
         </div>
 
-        {/* Materials Grid - Retro Card Style */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+          <div className="bg-card border border-border rounded-xl p-6 text-center">
+            <div className="text-3xl font-bold text-primary mb-1">{materials.length}</div>
+            <div className="text-sm text-muted-foreground">Materials Available</div>
+          </div>
+          <div className="bg-card border border-border rounded-xl p-6 text-center">
+            <div className="text-3xl font-bold text-primary mb-1">{courses.length}</div>
+            <div className="text-sm text-muted-foreground">Courses</div>
+          </div>
+          <div className="bg-card border border-border rounded-xl p-6 text-center">
+            <div className="text-3xl font-bold text-primary mb-1">{lecturers.length}</div>
+            <div className="text-sm text-muted-foreground">Lecturers</div>
+          </div>
+        </div>
+
+        {/* Materials Grid */}
+        <div>
+          <h3 className="text-lg font-semibold mb-6 text-foreground">
+            Available Materials
+          </h3>
           {filteredMaterials.length > 0 ? (
-            filteredMaterials.map((material, idx) => {
-              const course = courses.find(c => c.id === material.courseId)
-              const lecturer = course ? lecturers.find(l => l.id === course.lecturerId) : null
-              const isRotated = idx % 2 === 1
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredMaterials.map((material) => {
+                const course = courses.find(c => c.id === material.courseId)
+                const lecturer = course ? lecturers.find(l => l.id === course.lecturerId) : null
 
-              return (
-                <div
-                  key={material.id}
-                  className={`border-4 border-primary p-6 hover:shadow-2xl transition-all transform hover:scale-105 cursor-pointer ${isRotated ? 'rotate-1' : '-rotate-1'} hover:rotate-0`}
-                  style={{
-                    background: idx % 3 === 0 ? 'oklch(0.88 0.06 50)' : idx % 3 === 1 ? 'oklch(0.92 0.04 70)' : 'oklch(0.9 0.05 60)',
-                  }}
-                >
-                  {/* Badge */}
-                  <div className="inline-block px-3 py-1 border-2 border-primary font-bold text-xs tracking-widest mb-3 transform -rotate-3" style={{color: 'var(--primary)', background: 'var(--primary-foreground)'}}>
-                    {course?.code || 'MATERIAL'}
+                return (
+                  <div
+                    key={material.id}
+                    className="group bg-card border border-border rounded-xl p-6 hover:shadow-lg hover:border-primary/30 transition-all"
+                  >
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-primary/10 text-primary text-xs font-medium">
+                          {course?.code || 'GENERAL'}
+                        </span>
+                        <FileText className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {material.fileSize || '1.5 MB'}
+                      </div>
+                    </div>
+
+                    <h4 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                      {material.title}
+                    </h4>
+                    
+                    <p className="text-sm text-muted-foreground mb-4 line-clamp-2">
+                      {material.description || 'Learning material'}
+                    </p>
+
+                    {lecturer && (
+                      <div className="text-xs text-muted-foreground mb-4">
+                        By {lecturer.name}
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between pt-4 border-t border-border">
+                      <span className="text-xs text-muted-foreground">
+                        Downloads: {material.downloadCount}
+                      </span>
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => {
+                            setPreviewMaterial(material)
+                            setIsPreviewOpen(true)
+                          }}
+                          className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors"
+                          title="Preview"
+                        >
+                          <Eye className="h-4 w-4 text-foreground" />
+                        </button>
+                        <button
+                          onClick={() => handleDownload(material)}
+                          className="p-2 rounded-lg bg-primary hover:bg-primary/90 transition-colors"
+                          title="Download"
+                        >
+                          <Download className="h-4 w-4 text-primary-foreground" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-
-                  {/* Title */}
-                  <h3 className="text-lg font-black tracking-wider mb-2" style={{color: '#000000'}}>
-                    {material.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-sm font-bold mb-3 opacity-100 line-clamp-2" style={{color: '#000000'}}>
-                    {material.description || 'Learning material'}
-                  </p>
-
-                  {/* Instructor */}
-                  {lecturer && (
-                    <div className="text-xs font-bold mb-4 pb-3 border-b-2 border-primary border-dashed" style={{color: '#000000'}}>
-                      By <span style={{color: '#000000'}}>{lecturer.name}</span>
-                    </div>
-                  )}
-
-                  {/* Footer with buttons */}
-                  <div className="flex items-center justify-between">
-                    <div className="text-xs font-bold" style={{color: '#000000'}}>
-                      📥 {material.downloadCount}
-                    </div>
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => {
-                          setPreviewMaterial(material)
-                          setIsPreviewOpen(true)
-                        }}
-                        className="p-2 font-bold border-2 border-primary hover:shadow-lg transition-all transform hover:scale-110"
-                        style={{background: 'var(--primary-foreground)', color: 'var(--primary)', borderColor: 'var(--primary)'}}
-                        title="Preview"
-                      >
-                        <Eye className="h-4 w-4" />
-                      </button>
-                      <button
-                        onClick={() => handleDownload(material)}
-                        className="p-2 font-bold border-2 border-primary hover:shadow-lg transition-all transform hover:scale-110"
-                        style={{background: 'var(--primary)', color: 'var(--primary-foreground)', borderColor: 'var(--primary)'}}
-                        title="Download"
-                      >
-                        <Download className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )
-            })
+                )
+              })}
+            </div>
           ) : (
-            <div className="col-span-full text-center py-16">
-              <BookMarked className="h-16 w-16 mx-auto mb-4 opacity-30" />
-              <p className="text-xl font-bold" style={{color: '#000000'}}>NO MATERIALS FOUND</p>
-              <p className="text-sm opacity-60" style={{color: '#000000'}}>Try a different search query</p>
+            <div className="text-center py-16 bg-card border border-border rounded-xl">
+              <BookMarked className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
+              <p className="text-lg font-medium text-foreground">No materials found</p>
+              <p className="text-sm text-muted-foreground mt-2">Try a different search query</p>
             </div>
           )}
         </div>
       </main>
 
-      {/* Retro Footer */}
-      <footer className="border-t-4 border-primary mt-20" style={{background: 'var(--primary)'}}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 text-center">
-          <h3 className="text-2xl font-black tracking-wider mb-2" style={{color: 'var(--primary-foreground)'}}>
-            ECHOLEARN
-          </h3>
-          <p className="text-sm font-bold tracking-widest opacity-80" style={{color: 'var(--primary-foreground)'}}>
-            © 2026 • ECHOLEARN PLATFORM • ALL RIGHTS RESERVED
-          </p>
-          <div className="mt-4 text-2xl tracking-widest" style={{color: 'var(--primary-foreground)'}}>
-            ◆ ✦ ★ ◆ ✦ ★ ◆
+      {/* Footer */}
+      <footer className="border-t border-border mt-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Shield className="h-4 w-4 text-primary" />
+            <span className="text-sm font-medium text-foreground">GoSchoolVault</span>
           </div>
+          <p className="text-xs text-muted-foreground">
+            Secure Learning Repository • © 2026 • All rights reserved
+          </p>
         </div>
       </footer>
 

@@ -11,8 +11,8 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'EchoLearn - Interactive Learning Platform',
-  description: 'Smart learning platform with organized materials, notes, and educational resources.',
+  title: 'GoSchoolVault - Secure Learning Repository',
+  description: 'Secure learning platform with organized materials, notes, and educational resources.',
   generator: 'v0.app',
   icons: {
     icon: [

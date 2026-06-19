@@ -1,6 +1,6 @@
-# CourseVault 📚
+# GoSchoolVault 📚
 
-A responsive, modern digital library platform for managing and accessing academic course materials. CourseVault provides universities and educational institutions with a centralized repository for lecture notes, handouts, past questions, and course materials organized by faculty, department, and academic level.
+A responsive, modern digital library platform for managing and accessing academic course materials. GoSchoolVault provides universities and educational institutions with a centralized repository for lecture notes, handouts, past questions, and course materials organized by faculty, department, and academic level.
 
 ## ✨ Features
 
@@ -46,7 +46,7 @@ A responsive, modern digital library platform for managing and accessing academi
 ## 📋 Project Structure
 
 ```
-course-vault/
+goschoolvault/
 ├── app/
 │   ├── layout.tsx              # Root layout with theme provider
 │   ├── page.tsx                # Main homepage with course browser
@@ -81,8 +81,8 @@ course-vault/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/demonichacker/vault.git
-   cd vault
+   git clone https://github.com/demonichacker/goschoolvault.git
+   cd goschoolvault
    ```
 
 2. **Install dependencies:**
@@ -172,7 +172,7 @@ course-vault/
 
 ## 🗂️ Storage System
 
-CourseVault uses **browser Local Storage** for data persistence:
+GoSchoolVault uses **browser Local Storage** for data persistence:
 
 - **Flexible Data Structure**: Add courses, materials, lecturers, and departments on the fly
 - **File Upload Support**: Base64 encoded PDFs stored directly in localStorage
@@ -189,7 +189,7 @@ CourseVault uses **browser Local Storage** for data persistence:
 
 ## 🎨 Theming
 
-CourseVault includes a complete theme system with:
+GoSchoolVault includes a complete theme system with:
 
 - **Automatic Detection**: Respects system color scheme preference
 - **Manual Override**: Users can toggle between dark and light modes
@@ -272,8 +272,8 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 📞 Support
 
-For issues, questions, or suggestions, please [open an issue](https://github.com/demonichacker/vault/issues) on the GitHub repository.
+For issues, questions, or suggestions, please [open an issue](https://github.com/demonichacker/goschoolvault/issues) on the GitHub repository.
 
 ---
 
-**CourseVault** - Empowering Academic Excellence Through Digital Libraries 🎓
+**GoSchoolVault** - Empowering Academic Excellence Through Digital Libraries 🎓
