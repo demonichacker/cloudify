@@ -1,12 +1,12 @@
-# Go Store 🛍️
+# Cloudify ☁️
 
-A modern digital marketplace for learning resources. Go Store provides a sleek, dark-themed platform for managing and accessing academic materials with an e-commerce inspired interface.
+A modern cloud-based learning platform with a sleek dark-themed interface for managing and accessing educational resources.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/demonichacker/gostore.git
-cd gostore
+git clone https://github.com/demonichacker/cloudify.git
+cd cloudify
 pnpm install
 pnpm dev
 ```
@@ -21,7 +21,7 @@ pnpm dev
 
 ## Admin Login
 
-- Email: admin@gostore.com
+- Email: admin@cloudify.com
 - Password: admin123
 
 ## Author
